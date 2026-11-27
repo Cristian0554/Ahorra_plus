@@ -1,4 +1,5 @@
 <?php
+// HU-01. Aplica la validación de sesión a todas las pantallas privadas.
 // Inicia la sesion de una pantalla privada y aplica el limite de inactividad.
 ini_set('display_errors', 0);
 error_reporting(E_ALL);

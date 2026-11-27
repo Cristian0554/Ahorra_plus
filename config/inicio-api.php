@@ -1,4 +1,5 @@
 <?php
+// HU-01 a HU-06. Prepara las respuestas JSON y recupera el usuario de la sesión.
 // Configuración común de los endpoints JSON y lectura del usuario autenticado.
 function iniciarApi(bool $mostrarLineaError = false): int
 {

@@ -1,4 +1,5 @@
 <?php
+// HU-02 a HU-07. Reutiliza el menú y resalta la pantalla activa.
 // Vista compartida. La pantalla le entrega el nombre, correo, iniciales y enlace activo.
 if (!isset($pagina_activa)) { return; }
 ?>

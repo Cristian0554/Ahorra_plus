@@ -1,3 +1,4 @@
+// HU-02 a HU-07. Mantiene disponible la navegación en pantallas pequeñas.
 // js/responsive.js — Botón de 3 rayas para desplegar/ocultar barra lateral en móvil
 document.addEventListener("DOMContentLoaded", function () {
     const sidebar = document.querySelector(".sidebar");

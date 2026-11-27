@@ -1,4 +1,5 @@
 <?php
+// Herramienta de desarrollo. Detecta cambios en el código mediante una huella local.
 // Devuelve una huella de los archivos de la aplicación solo a conexiones locales.
 if (!in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)) {
     http_response_code(404);

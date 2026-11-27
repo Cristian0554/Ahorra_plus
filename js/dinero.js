@@ -1,5 +1,11 @@
+// HU-03 y HU-04. Separa el formato visual en pesos del número que recibe PHP.
 // Presenta importes en formato colombiano y envía a PHP un decimal sin agrupadores.
 (() => {
+    /**
+     * Quita los separadores visuales para que PHP reciba el importe original.
+     * @param {string} valor Importe formateado en la pantalla.
+     * @returns {string} Importe sin separadores de miles, con punto decimal si lo hay.
+     */
     function canonico(valor) {
         return valor.replace(/\./g, '').replace(',', '.');
     }

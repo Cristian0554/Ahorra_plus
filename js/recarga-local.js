@@ -1,3 +1,4 @@
+// Herramienta de desarrollo. Recarga la página al detectar cambios en localhost.
 // En localhost, recarga la pestaña al detectar cambios en el código de Ahorra+.
 (() => {
     if (!['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)) return;

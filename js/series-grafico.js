@@ -1,3 +1,4 @@
+// HU-02 y HU-05. Mantiene al menos una serie visible en las gráficas.
 // Mantiene la selección de series al cambiar de período o volver a cargar un gráfico.
 function configurarSeriesGrafico(selector, obtenerGrafico, claseOculta) {
     const botones = Array.from(document.querySelectorAll(selector));
