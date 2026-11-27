@@ -1,3 +1,4 @@
+// HU-06. Abre el editor y envía los datos para guardarlos.
 // js/perfil.js
 document.addEventListener("DOMContentLoaded", function () {
     // Control del modal Editar Perfil
@@ -8,6 +9,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const btnCancelarEditar = document.getElementById('btnCancelarEditarPerfil');
     const formEditarPerfil = document.getElementById('formEditarPerfil');
 
+    /**
+     * Muestra el formulario sin salir de la ficha de perfil.
+     * @returns {void}
+     */
     function abrirModal() {
         if (modalEditarPerfil) modalEditarPerfil.style.display = 'flex';
     }

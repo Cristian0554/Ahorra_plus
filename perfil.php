@@ -1,4 +1,5 @@
 <?php
+// HU-06. Presenta los datos guardados y el formulario de edición de perfil.
 // Consulta los datos personales y prepara el formulario de edición.
 require_once __DIR__ . '/config/sesion-pagina.php';
 $pagina_activa = 'perfil';

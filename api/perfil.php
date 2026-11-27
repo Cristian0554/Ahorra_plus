@@ -1,4 +1,5 @@
 <?php
+// HU-06. Valida y guarda los datos de perfil del usuario autenticado.
 // Valida los datos personales y actualiza el perfil del usuario autenticado.
 require_once __DIR__ . '/../config/inicio-api.php';
 
