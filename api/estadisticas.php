@@ -1,4 +1,5 @@
 <?php
+// HU-05. Agrupa movimientos y aportes por fecha y categoría para el reporte.
 // Agrupa ingresos, gastos y ahorro por período y categoría.
 require_once __DIR__ . '/../config/inicio-api.php';
 

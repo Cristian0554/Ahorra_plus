@@ -1,4 +1,5 @@
 <?php
+// HU-05. Presenta series financieras, avance de metas y exportación.
 // Prepara el período inicial; JavaScript carga las series y exporta el resumen.
 require_once __DIR__ . '/config/sesion-pagina.php';
 $pagina_activa = 'estadisticas';

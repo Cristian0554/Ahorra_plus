@@ -1,3 +1,4 @@
+// HU-05. Renderiza las series del período elegido y genera el archivo CSV.
 // js/estadisticas.js
 document.addEventListener("DOMContentLoaded", function () {
     let datosGlobales = null;
@@ -69,6 +70,11 @@ document.addEventListener("DOMContentLoaded", function () {
         badgeGas.className = 'est-badge-var ' + (kpis.var_gastos <= 0 ? 'est-badge-pos' : 'est-badge-neg');
     }
 
+    /**
+     * Dibuja las series disponibles respetando los filtros visibles del usuario.
+     * @param {Object} serie Etiquetas y montos mensuales de ingresos, gastos y ahorros.
+     * @returns {void}
+     */
     function renderizarGraficaBarras(serie) {
         const ctx = document.getElementById('graficaComparativa');
         if (!ctx || typeof Chart === 'undefined') return;
