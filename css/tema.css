@@ -1,0 +1,21 @@
+/* Paleta oscura compartida por las pantallas privadas. */
+:root[data-tema="oscuro"] {
+    color-scheme: dark;
+    --bg-principal: #0b1320;
+    --texto-principal: #edf4f8;
+    --texto-secundario: #aebdce;
+    --borde: #33465a;
+    --superficie: #172435;
+    --fondo-suave: #111d2d;
+    --fondo-tenue: #233247;
+    --fondo-borde: #324358;
+    --fondo-verde: #16352c;
+    --fondo-rojo: #3c252d;
+    --fondo-azul: #1c334c;
+    --fondo-amarillo: #3a301f;
+    --texto-verde: #7ee3a3;
+    --texto-rojo: #ff9ca4;
+    --texto-azul: #8fc3ff;
+    --texto-amarillo: #f8cf77;
+}
+:root[data-tema="oscuro"] .campo-input { color: var(--texto-principal); }

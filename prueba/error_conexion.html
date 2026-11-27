@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahorra+ | Error de Conexión</title>
+    <link rel="stylesheet" href="estilos.css?v=1">
+    <style>
+        .contenedor-error {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 2rem;
+            background-color: #f3f4f6;
+        }
+
+        .tarjeta-error {
+            background-color: #ffffff;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            max-width: 450px;
+            width: 100%;
+        }
+
+        .icono-error {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tarjeta-error h1 {
+            font-size: 1.5rem;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .tarjeta-error p {
+            color: #6b7280;
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+        .btn-volver {
+            display: inline-block;
+            width: 100%;
+            padding: 14px;
+            background-color: #358654;
+            color: #ffffff;
+            border-radius: 50px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+
+        .btn-volver:hover {
+            background-color: #2a6b43;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="contenedor-error">
+        <div class="tarjeta-error">
+            <div class="icono-error">⚠️</div>
+            <h1>No se pudo conectar a la base de datos</h1>
+            <p>Ocurrió un problema de comunicación con el servidor. Por favor, verifica tu conexión o inténtalo de nuevo más tarde.</p>
+            <a href="registro.php" class="btn-volver">Volver al Registro</a>
+        </div>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,452 @@
+/* =========================================
+   VARIABLES DE COLOR Y FUENTES
+   ========================================= */
+:root {
+    --color-fondo-oscuro: #0a2e1f; /* Verde oscuro del fondo */
+    --color-verde-primario: #358654; /* Botones y acentos */
+    --color-verde-claro: #68d391; /* Texto resaltado */
+    --color-blanco: #ffffff;
+    --color-gris-claro: #f3f4f6;
+    --color-gris-texto: #6b7280;
+    --fuente-principal: system-ui, -apple-system, sans-serif;
+}
+
+/* =========================================
+   RESETEO BÁSICO
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fuente-principal);
+    background-color: var(--color-gris-claro);
+    color: #333;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* =========================================
+   ESTRUCTURA PRINCIPAL (LAYOUT 2 COLUMNAS)
+   ========================================= */
+.contenedor-principal {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* --- COLUMNA IZQUIERDA (VERDE) --- */
+.seccion-hero {
+    flex: 1.2; /* Toma un poco más de la mitad del espacio */
+    background-color: var(--color-fondo-oscuro);
+    color: var(--color-blanco);
+    padding: 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    font-size: 2.2rem;
+    font-weight: bold;
+    z-index: 2;
+}
+
+.icono-logo {
+   background-color: var(--color-verde-primario);
+    padding: 8px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+}
+
+.imagen-logo {
+    width: 100px;
+    height: 100px; 
+}
+
+.contenido-texto {
+    z-index: 2;
+    max-width: 600px;
+    margin: 3rem 0;
+}
+
+.contenido-texto h1 {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+}
+
+.texto-resaltado {
+    color: var(--color-verde-claro);
+}
+
+.contenido-texto p {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Tarjetas inferiores (Uso de CSS Grid) */
+.tarjetas-caracteristicas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    z-index: 2;
+}
+
+.tarjeta {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.icono-tarjeta {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+.icono-rosa { background-color: rgba(236, 72, 153, 0.2); color: #f472b6; }
+.icono-azul { background-color: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+.icono-amarillo { background-color: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+
+.tarjeta h3 { font-size: 1rem; margin-bottom: 5px; }
+.tarjeta p { font-size: 0.85rem; color: rgba(255, 255, 255, 0.6); }
+
+/* Efecto de luz de fondo (círculo verde) */
+.decoracion-fondo {
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(53,134,84,0.3) 0%, rgba(10,46,31,0) 70%);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+/* --- COLUMNA DERECHA (BLANCA) --- */
+.seccion-auth {
+    flex: 1;
+    background-color: var(--color-blanco);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.caja-auth {
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.encabezado-auth h2 {
+    font-size: 2rem;
+    color: #111827;
+    margin-bottom: 5px;
+}
+
+.encabezado-auth p {
+    color: var(--color-gris-texto);
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+}
+
+/* Botones de acción */
+.botones-principales {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-primario {
+    background-color: var(--color-verde-primario);
+    color: var(--color-blanco);
+    border: none;
+}
+.btn-primario:hover { background-color: #2a6b43; }
+
+.btn-secundario {
+    background-color: transparent;
+    color: var(--color-verde-primario);
+    border: 2px solid var(--color-verde-primario);
+}
+.btn-secundario:hover { background-color: rgba(53, 134, 84, 0.05); }
+
+/* Línea separadora */
+.separador {
+    position: relative;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.separador::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: #e5e7eb;
+    z-index: 1;
+}
+.separador span {
+    background-color: var(--color-blanco);
+    padding: 0 15px;
+    color: #9ca3af;
+    font-size: 0.85rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* Botones Sociales */
+.botones-sociales {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+.btn-social {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    font-weight: 600;
+    color: #374151;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.btn-social:hover { background-color: #f9fafb; }
+
+/* Pie de página legal */
+.pie-auth {
+    font-size: 0.8rem;
+    color: #9ca3af;
+}
+.pie-auth a {
+    color: var(--color-verde-primario);
+    font-weight: bold;
+}
+
+/* =========================================
+   RESPONSIVO (MÓVILES)
+   ========================================= */
+@media (max-width: 900px) {
+    .contenedor-principal {
+        flex-direction: column;
+    }
+    .tarjetas-caracteristicas {
+        grid-template-columns: 1fr;
+    }
+    .seccion-hero {
+        padding: 2rem;
+    }
+    .contenido-texto h1 {
+        font-size: 2.5rem;
+    }
+}
+/* =========================================
+   ESTILOS ESPECÍFICOS PARA FORMULARIOS (REGISTRO / LOGIN)
+   ========================================= */
+.grupo-input {
+    text-align: left;
+    margin-bottom: 1.2rem;
+}
+
+.grupo-input label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 6px;
+    margin-left: 12px;
+}
+
+.input-con-icono {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-con-icono svg {
+    position: absolute;
+    left: 14px;
+    width: 18px;
+    height: 18px;
+    color: #9ca3af;
+    pointer-events: none;
+}
+
+.input-con-icono input {
+    width: 100%;
+    padding: 14px 48px 14px 48px;
+    background-color: #f9fafb;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 50px; /* Hace el campo totalmente ovalado */
+    font-size: 0.95rem;
+    color: #1f2937;
+    outline: none;
+    transition: all 0.25s ease-in-out;
+}
+
+/* Cambio de color al pasar el cursor */
+.input-con-icono input:hover {
+    border-color: #d1d5db;
+    background-color: #ffffff;
+}
+
+/* Iluminación verde completa en todo el óvalo al hacer clic */
+.input-con-icono input:focus {
+    background-color: #ffffff;
+    border-color: var(--color-verde-primario);
+    box-shadow: 0 0 0 4px rgba(53, 134, 84, 0.25);
+}
+
+
+/* Ojo para mostrar/ocultar contraseña */
+.icono-ojo {
+    left: auto !important;
+    right: 14px;
+    cursor: pointer;
+    pointer-events: auto !important;
+}
+
+/* Checkbox términos */
+.opcion-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+    font-size: 0.85rem;
+    color: var(--color-gris-texto);
+    margin-bottom: 0.5rem;
+}
+
+.opcion-checkbox input[type="checkbox"] {
+    accent-color: var(--color-verde-primario);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.opcion-checkbox a {
+    color: var(--color-verde-primario);
+    font-weight: 600;
+}
+
+/* Mensajes de error */
+.error-campo {
+    display: block;
+    text-align: left;
+    color: #ef4444;
+    font-size: 0.75rem;
+    margin-top: 4px;
+    min-height: 16px;
+}
+
+.input-error {
+    border-color: #ef4444 !important;
+}
+
+.alerta-error {
+    background-color: #fef2f2;
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    text-align: left;
+}
+
+.lista-beneficios {
+    text-align: left;
+    font-weight: 600;
+    line-height: 2;
+    margin-top: 1rem;
+}
+
+.margin-top-1 {
+    margin-top: 1rem;
+}
+
+/* Ajustes Responsive en Móvil */
+@media (max-width: 768px) {
+    .seccion-auth {
+        padding: 2rem 1.5rem;
+    }
+    
+    .lista-beneficios {
+        display: none;
+    }
+}
+
+/* Botón invisible contenedor del ojo para mostrar/ocultar contraseña */
+
+
+.btn-toggle-pass {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    background: transparent;
+    border: none;
+    cursor: pointer !important;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9ca3af;
+    z-index: 10;
+    pointer-events: auto !important;
+}
+
+.btn-toggle-pass:hover {
+    color: var(--color-verde-primario);
+}
+
+.btn-toggle-pass svg,
+.btn-toggle-pass i {
+    width: 20px !important;
+    height: 20px !important;
+    display: block !important;
+    margin: auto !important; /* Centrado automático en todos los ejes */
+    padding: 0 !important;
+    position: static !important; /* Evita que herede absolute de otros iconos */
+    pointer-events: none;
+}

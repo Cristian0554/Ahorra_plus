@@ -1,0 +1,6 @@
+/config/conexion.local.php
+.env
+.env.*
+/BD/
+*.zip
+*.log

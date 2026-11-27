@@ -1,0 +1,167 @@
+/* css/responsive.css — Menú oculto en móvil + botón de 3 rayas + 100% pantalla (Corregido) */
+
+html, body {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* Botón de 3 rayas y fondo oscuro (ocultos en computador) */
+.btn-hamburguesa-movil,
+.overlay-sidebar-movil {
+    display: none;
+}
+
+/* =========================================================
+   VISTA RESPONSIVE PARA CELULARES (<= 900px)
+   ========================================================= */
+@media (max-width: 900px) {
+
+    body {
+        display: block !important;
+        width: 100% !important;
+        overflow-x: hidden !important;
+    }
+
+    /* Botón de 3 rayas fijo arriba a la izquierda (capa superior 10002) */
+    .btn-hamburguesa-movil {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        background: #0f172a;
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        cursor: pointer;
+        z-index: 10002 !important;
+        transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-hamburguesa-movil:active {
+        transform: scale(0.94);
+    }
+
+    /* Fondo oscuro detrás de la barra (capa 9990, debajo de la barra) */
+    .overlay-sidebar-movil {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(15, 23, 42, 0.55);
+        z-index: 9990 !important;
+    }
+
+    .overlay-sidebar-movil.activo {
+        display: block !important;
+    }
+
+    /* Barra lateral nítida y por encima del overlay (capa 10000) */
+    .sidebar {
+        position: fixed !important;
+        top: 0;
+        left: -275px !important;
+        bottom: 0;
+        width: 255px !important;
+        min-width: 255px !important;
+        padding: 64px 16px 24px 16px !important;
+        z-index: 10000 !important;
+        transition: left 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        overflow-y: auto;
+        overflow-x: hidden;
+        pointer-events: auto !important;
+    }
+
+    /* Al tocar las 3 rayas, la barra entra nítida y totalmente clicable */
+    .sidebar.abierta {
+        left: 0 !important;
+        box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .sidebar.abierta .nav-links,
+    .sidebar.abierta .nav-links li,
+    .sidebar.abierta .nav-links a {
+        position: relative;
+        z-index: 10001 !important;
+        pointer-events: auto !important;
+    }
+
+    /* Contenido principal ocupa el 100% del ancho de la pantalla del celular */
+    .main-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 64px 14px 36px 14px !important;
+        overflow-x: hidden !important;
+    }
+
+    /* Cabecera superior limpia */
+    .top-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+    }
+
+    .top-actions {
+        width: 100% !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+    }
+
+    /* Todas las grillas en 1 sola columna vertical */
+    .kpi-grid,
+    .charts-grid,
+    .bottom-grid,
+    .metas-grid,
+    .stats-kpi-grid,
+    .stats-charts-grid,
+    .perfil-grid,
+    .filtros-mov-grid {
+        grid-template-columns: 1fr !important;
+        width: 100% !important;
+        gap: 12px !important;
+    }
+
+    /* Tarjetas y gráficas encajadas al ancho exacto del celular */
+    .kpi-card,
+    .card-grafica,
+    .card-box,
+    .meta-card,
+    .perfil-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 14px !important;
+    }
+
+    .distribucion-content {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 14px !important;
+    }
+
+    /* Tablas sin empujar el ancho general */
+    .tabla-mov-wrapper,
+    .table-responsive {
+        width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Modales centrados en pantalla */
+    .modal-box-meta {
+        width: 92% !important;
+        max-width: 92% !important;
+        margin: 0 auto !important;
+    }
+}
