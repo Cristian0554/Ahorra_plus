@@ -1,6 +1,13 @@
+// HU-01. Da retroalimentación inmediata en los formularios de acceso y registro.
 document.addEventListener("DOMContentLoaded", function () {
 
     // 1. MOSTRAR / OCULTAR CONTRASEÑA (OJO)
+    /**
+     * Permite revisar lo escrito antes de enviar la contraseña.
+     * @param {string} idBoton ID del control de visibilidad.
+     * @param {string} idInput ID del campo de contraseña.
+     * @returns {void}
+     */
     function activarOjoPassword(idBoton, idInput) {
         const boton = document.getElementById(idBoton);
         const input = document.getElementById(idInput);

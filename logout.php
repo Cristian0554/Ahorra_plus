@@ -1,4 +1,5 @@
 <?php
+// HU-01. Elimina la sesión y su cookie para cerrar el acceso en este navegador.
 // logout.php
 session_start();
 

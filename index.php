@@ -1,4 +1,5 @@
 <?php
+// HU-01. Presenta el acceso y envía a los usuarios autenticados a su panel.
 // index.php
 session_start();
 

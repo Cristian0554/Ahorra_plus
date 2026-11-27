@@ -1,4 +1,5 @@
 <?php
+// HU-01. Verifica la contraseña antes de iniciar la sesión privada.
 // login.php
 session_start();
 

@@ -1,4 +1,5 @@
 <?php
+// HU-01. Valida los datos y almacena una huella de la contraseña.
 // registro.php
 session_start();
 
