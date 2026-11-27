@@ -1,3 +1,4 @@
+// HU-03. Aplica los filtros del historial y envía las ediciones al servidor.
 // js/movimientos.js
 document.addEventListener("DOMContentLoaded", function () {
     // Filtrado en tiempo real (Todos / Ingresos / Gastos y buscador)
@@ -41,6 +42,11 @@ document.addEventListener("DOMContentLoaded", function () {
     aplicarFiltros();
 
     // Enviar peticiones a api/movimientos.php
+    /**
+     * Envía una operación del historial y lee la respuesta usada para actualizar la pantalla.
+     * @param {FormData} formData Acción y valores enviados al servidor.
+     * @returns {Promise<Object|null>} Respuesta JSON, o null si la pantalla se recarga.
+     */
     async function enviarAccionMov(formData) {
         const res = await fetch('api/movimientos.php', {
             method: 'POST',

@@ -1,4 +1,5 @@
 <?php
+// HU-03. Ajusta la cuenta al registrar, editar o eliminar un ingreso o gasto.
 // Registra, edita y elimina movimientos con su ajuste de saldo.
 require_once __DIR__ . '/../config/inicio-api.php';
 

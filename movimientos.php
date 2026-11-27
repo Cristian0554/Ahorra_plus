@@ -1,4 +1,5 @@
 <?php
+// HU-03. Presenta el historial y el formulario para editar monto, descripción y fecha.
 // Carga los ingresos y gastos para mostrar el historial y sus acciones de edición.
 require_once __DIR__ . '/config/sesion-pagina.php';
 $pagina_activa = 'movimientos';
