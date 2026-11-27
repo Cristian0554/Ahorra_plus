@@ -1,3 +1,4 @@
+/* HU-07. Mantiene una paleta oscura común para que los módulos se vean coherentes. */
 /* Paleta oscura compartida por las pantallas privadas. */
 :root[data-tema="oscuro"] {
     color-scheme: dark;

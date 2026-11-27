@@ -1,4 +1,5 @@
 <?php
+// HU-07. Presenta la preferencia de apariencia del navegador.
 // Presenta las preferencias de apariencia para el usuario autenticado.
 require_once __DIR__ . '/config/sesion-pagina.php';
 $pagina_activa = 'configuracion';

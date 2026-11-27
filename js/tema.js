@@ -1,3 +1,4 @@
+// HU-07. Aplica el tema guardado antes de mostrar cada pantalla privada.
 // Aplica la preferencia antes de mostrar la pantalla y la guarda en este navegador.
 (() => {
     const clave = 'ahorra-plus-tema';
@@ -11,6 +12,10 @@
         // La aplicación funciona aunque el navegador bloquee el almacenamiento.
     }
 
+    /**
+     * Resuelve la preferencia actual para reflejar también los cambios del tema del sistema.
+     * @returns {void}
+     */
     function aplicarTema() {
         const oscuro = preferencia === 'oscuro' || (preferencia === 'sistema' && sistema.matches);
         document.documentElement.dataset.tema = oscuro ? 'oscuro' : 'claro';
