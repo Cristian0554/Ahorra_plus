@@ -1,6 +1,12 @@
+// HU-04. Coordina los formularios de creación, aporte, retiro y eliminación de metas.
 // js/metas.js
 document.addEventListener("DOMContentLoaded", function () {
     // Función centralizada para procesar respuestas sin ocultar errores
+    /**
+     * Centraliza los envíos de metas para que los formularios lean la misma respuesta de la API.
+     * @param {FormData} formData Acción y campos del formulario de la meta.
+     * @returns {Promise<Object|null>} Respuesta JSON, o null si la pantalla se recarga.
+     */
     async function enviarAccionMeta(formData) {
         const res = await fetch('api/metas.php', {
             method: 'POST',

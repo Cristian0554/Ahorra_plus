@@ -1,4 +1,5 @@
 <?php
+// HU-04. Muestra el objetivo, el avance y cuánto dinero falta para cada meta.
 // Consulta el saldo y las metas, calcula el avance y presenta los formularios de ahorro.
 require_once __DIR__ . '/config/sesion-pagina.php';
 $pagina_activa = 'metas';

@@ -1,4 +1,5 @@
 <?php
+// HU-04. Gestiona las metas y los traspasos entre saldo disponible y ahorro.
 // Crea metas y coordina sus aportes, retiros y eliminación con la cuenta.
 require_once __DIR__ . '/../config/inicio-api.php';
 
