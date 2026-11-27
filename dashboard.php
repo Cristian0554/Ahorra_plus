@@ -1,4 +1,5 @@
 <?php
+// HU-02 y HU-03. Reúne el resumen financiero y el formulario de registro de movimientos.
 // Prepara la identidad del usuario; JavaScript consulta los indicadores y registra movimientos.
 require_once __DIR__ . '/config/sesion-pagina.php';
 $pagina_activa = 'dashboard';

@@ -1,3 +1,4 @@
+// HU-02 y HU-03. Actualiza las gráficas y guarda ingresos o gastos desde el panel.
 // js/dashboard.js
 document.addEventListener("DOMContentLoaded", function () {
     let datosDashboard = null;
@@ -18,6 +19,10 @@ document.addEventListener("DOMContentLoaded", function () {
         return div.innerHTML;
     }
 
+    /**
+     * Lee el resumen del servidor para actualizar las tarjetas después de guardar un movimiento.
+     * @returns {Promise<void>}
+     */
     async function cargarDashboard() {
         try {
             const res = await fetch('api/dashboard.php', { credentials: 'same-origin' });

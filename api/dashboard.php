@@ -1,4 +1,5 @@
 <?php
+// HU-02. Calcula los indicadores a partir de los datos del usuario que inició sesión.
 // Entrega los indicadores, las gráficas y la actividad reciente del panel.
 require_once __DIR__ . '/../config/inicio-api.php';
 
