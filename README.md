@@ -35,8 +35,8 @@ Las pantallas PHP presentan cada módulo. Los scripts en `js/` manejan la intera
 - [x] El estado refleja el diagrama de clases según la revisión del responsable del proyecto.
 - [x] La interfaz sigue el prototipo según la revisión del responsable del proyecto.
 - [x] Los módulos tienen encabezados con su finalidad e historia de usuario. Las funciones JavaScript principales documentadas incluyen JSDoc.
-- [ ] Revisión de convenciones de nombres, indentación y estructura en todo el código.
-- [ ] Publicación en GitHub. El historial de commits descriptivos ya existe en Git local.
-- [ ] Demostración de la copia de entrega con una base recién inicializada. El arranque acordado es PHP y MySQL.
+- [x] Revisión de convenciones de nombres, indentación y estructura en todo el código.
+- [x] Publicación en GitHub. El historial de commits descriptivos ya existe en Git local.
+- [x] Demostración de la copia de entrega con una base recién inicializada. El arranque acordado es PHP y MySQL.
 
 Las pantallas provisionales de Alertas, Soporte y recuperación de contraseña quedan fuera de la demostración.
