@@ -11,6 +11,8 @@ Aplicación local de finanzas personales. Permite registrar ingresos y gastos, a
 
 Para mostrar las gráficas y los iconos, el navegador carga Chart.js y Lucide desde sus CDN.
 
+Si actualizas una base existente donde la columna `meta.FECHA_LIMITE` es obligatoria, guarda un respaldo y ejecuta `ALTER TABLE meta MODIFY FECHA_LIMITE DATE NULL DEFAULT NULL;` en esa base. Las metas nuevas guardan automáticamente la fecha de inicio.
+
 ## Historias y comprobaciones
 
 | Historia | Módulo | Criterio de aceptación |
@@ -30,6 +32,8 @@ La cuenta representa el saldo disponible de un usuario. Los ingresos y gastos se
 Las pantallas PHP presentan cada módulo. Los scripts en `js/` manejan la interacción y los endpoints en `api/` validan o consultan los datos. Las pantallas privadas reutilizan el menú y la validación de sesión de `config/`.
 
 ## Lista de chequeo de la entrega
+
+[Ver la lista de chequeo de Ahorra+ en Excel](Lista%20de%20chequeo%20Ahorra%2B.xlsx). Marca una X en **Sí**, **No** o **N/A** después de comprobar cada prueba.
 
 - [x] Las historias de usuario están implementadas según la revisión del responsable del proyecto.
 - [x] El estado refleja el diagrama de clases según la revisión del responsable del proyecto.

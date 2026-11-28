@@ -91,7 +91,7 @@ CREATE TABLE `meta` (
   `MONTO_OBJETIVO` decimal(12,2) NOT NULL,
   `MONTO_ACTUAL` decimal(12,2) DEFAULT '0.00',
   `FECHA_INICIO` date NOT NULL,
-  `FECHA_LIMITE` date NOT NULL,
+  `FECHA_LIMITE` date DEFAULT NULL,
   `ESTADO` enum('En progreso','Completada','Cancelada') DEFAULT 'En progreso',
   `CATEGORIA` varchar(50) DEFAULT 'Vacaciones',
   `NOTAS` text,

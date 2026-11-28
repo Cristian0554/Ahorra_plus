@@ -60,8 +60,9 @@ if ($accion === 'crear') {
             }
         }
 
-        $sql = "INSERT INTO meta (ID_USUARIO, ID_TIPO_META, NOMBRE_META, MONTO_OBJETIVO, MONTO_ACTUAL, CATEGORIA, FECHA_LIMITE, NOTAS)
-                VALUES (:id, :tipo, :nombre, :objetivo, 0.00, :cat, :fecha, :notas)";
+        // Una meta empieza el día en que se registra, aunque la fecha límite quede vacía.
+        $sql = "INSERT INTO meta (ID_USUARIO, ID_TIPO_META, NOMBRE_META, MONTO_OBJETIVO, MONTO_ACTUAL, CATEGORIA, FECHA_INICIO, FECHA_LIMITE, NOTAS)
+                VALUES (:id, :tipo, :nombre, :objetivo, 0.00, :cat, :inicio, :fecha, :notas)";
         $stmt = $pdo->prepare($sql);
         $stmt->execute(array(
             'id'       => $id_usuario,
@@ -69,6 +70,7 @@ if ($accion === 'crear') {
             'nombre'   => $nombre,
             'objetivo' => $monto_objetivo,
             'cat'      => $categoria,
+            'inicio'   => date('Y-m-d'),
             'fecha'    => $fecha_sql,
             'notas'    => $notas
         ));
