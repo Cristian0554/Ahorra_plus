@@ -5,7 +5,7 @@ Aplicación local de finanzas personales. Permite registrar ingresos y gastos, a
 ## Ejecutar en local
 
 1. Inicia MySQL 8. Crea una base vacía llamada `ahorra_plus` e importa `database/esquema.sql`. El script contiene la estructura y categorías de ejemplo. No incluye cuentas de usuario.
-2. Copia `config/conexion.local.example.php` como `config/conexion.local.php`. En la copia, coloca el usuario y la contraseña de tu MySQL local. `root` y la contraseña vacía son valores de ejemplo. Git excluye `config/conexion.local.php`.
+2. El archivo `config/conexion.local.php` ya viene listo con `127.0.0.1:3306`, la base `ahorra_plus`, el usuario `root` y contraseña vacía. Si tu MySQL usa otras credenciales, configura las variables de entorno `AHORRA_DB_USUARIO` y `AHORRA_DB_CONTRASENA` antes de arrancar PHP. Mantén tus credenciales personales fuera del repositorio.
 3. Desde la raíz del repositorio, ejecuta `php -S 127.0.0.1:8080` con PHP y la extensión `pdo_mysql` disponibles. Con AppServ también puedes usar Apache para servir esta carpeta.
 4. Abre `http://127.0.0.1:8080/` y registra una cuenta para la demostración.
 
