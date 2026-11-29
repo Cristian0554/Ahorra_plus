@@ -10,7 +10,6 @@ if (!isset($pagina_activa)) { return; }
             </div>
             <div>
                 <div class="logo-title">Ahorra+</div>
-                <div class="logo-sub">Pro Plan</div>
             </div>
         </div>
 

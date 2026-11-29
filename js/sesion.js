@@ -1,3 +1,8 @@
+// Revalida la sesión al volver mediante el historial del navegador.
+window.addEventListener('pageshow', evento => {
+    if (evento.persisted) window.location.reload();
+});
+
 // HU-01. Avisa y cierra la sesión tras inactividad en una pantalla privada.
 // Inicializa los iconos y cierra la sesion tras 30 minutos sin actividad en la pantalla.
 const usaAvisoLargoDeSesion = document.currentScript.hasAttribute('data-aviso-largo');
@@ -13,8 +18,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function reiniciarTemporizador() {
         clearTimeout(temporizador);
-        temporizador = setTimeout(() => {
-            alert(aviso);
+        temporizador = setTimeout(async () => {
+            await avisos.mostrar(aviso, 'Sesión expirada');
             window.location.href = 'logout.php';
         }, limiteInactividadMs);
     }

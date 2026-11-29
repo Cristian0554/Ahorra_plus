@@ -17,7 +17,7 @@ $texto_periodo = "Resumen del período " . $meses_es[(int)date('m', $inicio_ts) 
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <script src="js/tema.js?v=1"></script>
+    <script src="js/tema.js?v=2" data-preferencia="<?= htmlspecialchars($tema_usuario, ENT_QUOTES, 'UTF-8') ?>"></script>
     <link rel="stylesheet" href="css/tema.css?v=1">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ahorra+ | Estadísticas Financieras</title>
@@ -29,6 +29,7 @@ $texto_periodo = "Resumen del período " . $meses_es[(int)date('m', $inicio_ts) 
     </style>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/avisos.css?v=1">
 </head>
 <body>
 
@@ -158,7 +159,8 @@ $texto_periodo = "Resumen del período " . $meses_es[(int)date('m', $inicio_ts) 
         </section>
     </main>
 
-    <script src="js/sesion.js?v=1"></script>
+    <script src="js/avisos.js?v=1"></script>
+    <script src="js/sesion.js?v=3"></script>
     <script src="js/series-grafico.js?v=1"></script>
     <script src="js/estadisticas.js?v=5"></script>
     <script src="js/responsive.js?v=2"></script>

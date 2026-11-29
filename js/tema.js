@@ -1,21 +1,8 @@
-// HU-07. Aplica el tema guardado antes de mostrar cada pantalla privada.
-// Aplica la preferencia antes de mostrar la pantalla y la guarda en este navegador.
+// HU-07. Aplica la apariencia de la cuenta y envía cambios a su configuración.
 (() => {
-    const clave = 'ahorra-plus-tema';
     const sistema = window.matchMedia('(prefers-color-scheme: dark)');
-    let preferencia = 'claro';
+    let preferencia = document.currentScript.dataset.preferencia;
 
-    try {
-        const guardada = localStorage.getItem(clave);
-        if (['claro', 'oscuro', 'sistema'].includes(guardada)) preferencia = guardada;
-    } catch (error) {
-        // La aplicación funciona aunque el navegador bloquee el almacenamiento.
-    }
-
-    /**
-     * Resuelve la preferencia actual para reflejar también los cambios del tema del sistema.
-     * @returns {void}
-     */
     function aplicarTema() {
         const oscuro = preferencia === 'oscuro' || (preferencia === 'sistema' && sistema.matches);
         document.documentElement.dataset.tema = oscuro ? 'oscuro' : 'claro';
@@ -27,16 +14,29 @@
     document.addEventListener('DOMContentLoaded', () => {
         const selector = document.getElementById('preferenciaTema');
         if (!selector) return;
+        const estado = document.getElementById('estadoTema');
         selector.value = preferencia;
-        selector.addEventListener('change', () => {
-            preferencia = selector.value;
-            aplicarTema();
-            const estado = document.getElementById('estadoTema');
+        selector.addEventListener('change', async () => {
+            selector.disabled = true;
+            estado.textContent = 'Guardando preferencia…';
+            const tema = selector.value;
             try {
-                localStorage.setItem(clave, preferencia);
-                estado.textContent = 'Preferencia guardada en este navegador.';
+                const respuesta = await fetch('api/tema.php', {
+                    method: 'POST',
+                    body: new URLSearchParams({ tema, csrf: selector.dataset.csrf })
+                });
+                const datos = await respuesta.json();
+                if (!respuesta.ok || datos.status !== 'success') {
+                    throw new Error(datos.mensaje || 'No se pudo guardar tu preferencia.');
+                }
+                preferencia = tema;
+                aplicarTema();
+                estado.textContent = 'Preferencia guardada en tu cuenta.';
             } catch (error) {
-                estado.textContent = 'Tema aplicado para esta página.';
+                selector.value = preferencia;
+                estado.textContent = error.message || 'No se pudo guardar tu preferencia.';
+            } finally {
+                selector.disabled = false;
             }
         });
     });

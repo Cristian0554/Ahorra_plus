@@ -14,6 +14,7 @@ CREATE TABLE `usuario` (
   `ESTADO` enum('ACTIVO','INACTIVO') DEFAULT 'ACTIVO',
   `CIUDAD` varchar(100) DEFAULT 'Bogotá, Colombia',
   `MONEDA` varchar(50) DEFAULT 'COP — Peso colombiano',
+  `TEMA` enum('claro','oscuro','sistema') NOT NULL DEFAULT 'claro',
   PRIMARY KEY (`ID_USUARIO`),
   UNIQUE KEY `CORREO` (`CORREO`),
   UNIQUE KEY `TELEFONO` (`TELEFONO`)

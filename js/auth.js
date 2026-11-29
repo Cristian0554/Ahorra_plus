@@ -69,6 +69,7 @@ if (inputTelefono) {
             const inputNombre   = document.getElementById("nombre");
             const inputEmail    = document.getElementById("email");
             const inputTel      = document.getElementById("telefono");
+            const inputFecha    = document.getElementById("fecha_nacimiento");
             const inputPassword = document.getElementById("password");
             const inputConfirm  = document.getElementById("confirm_password");
             const checkboxTerminos = document.getElementById("terminos");
@@ -89,6 +90,12 @@ if (inputTelefono) {
             // Validar Teléfono (Debe tener entre 7 y 10 dígitos exactos)
             if (inputTel && (inputTel.value.length < 7 || inputTel.value.length > 10)) {
                 mostrarError(inputTel, "error-telefono", "El teléfono debe contener entre 7 y 10 dígitos.");
+                esValido = false;
+            }
+
+            // El formulario usa sus propios mensajes de validación, incluido el calendario.
+            if (inputFecha && (!inputFecha.value || !inputFecha.validity.valid)) {
+                mostrarError(inputFecha, "error-fecha_nacimiento", "Ingresa una fecha de nacimiento válida que no sea futura.");
                 esValido = false;
             }
 

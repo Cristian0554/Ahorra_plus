@@ -13,21 +13,23 @@ Para mostrar las gráficas y los iconos, el navegador carga Chart.js y Lucide de
 
 Si actualizas una base existente donde la columna `meta.FECHA_LIMITE` es obligatoria, guarda un respaldo y ejecuta `ALTER TABLE meta MODIFY FECHA_LIMITE DATE NULL DEFAULT NULL;` en esa base. Las metas nuevas guardan automáticamente la fecha de inicio.
 
+Si la base existente todavía carece de `usuario.TEMA`, agrega la columna con `ALTER TABLE usuario ADD COLUMN TEMA ENUM('claro','oscuro','sistema') NOT NULL DEFAULT 'claro';`. Para una base nueva, el esquema incluido ya trae ambas configuraciones.
+
 ## Historias y comprobaciones
 
 | Historia | Módulo | Criterio de aceptación |
 | --- | --- | --- |
-| HU-01 | Acceso | Crear una cuenta, iniciar sesión y verificar que el área privada vuelve a pedir acceso al cerrar sesión. |
+| HU-01 | Acceso | Crear una cuenta con fecha de nacimiento, iniciar sesión y verificar que las páginas privadas redirigen a `index.html` al cerrar sesión. |
 | HU-02 | Dashboard | Consultar el saldo, el ahorro y los movimientos recientes. Mantener al menos una serie visible. |
 | HU-03 | Movimientos | Registrar un ingreso o gasto con fecha anterior, editarlo y comprobar el ajuste de saldo. Un importe escrito como 1000000 se muestra como 1.000.000. |
 | HU-04 | Mis Metas | Crear una meta, aportar, consultar avance y monto faltante, y retirar al saldo disponible. |
 | HU-05 | Estadísticas | Cambiar el período y las series visibles, consultar el progreso y exportar el resumen a CSV. |
 | HU-06 | Perfil | Consultar los datos personales y comprobar que los cambios guardados se conservan. |
-| HU-07 | Configuración | Cambiar entre tema claro, oscuro y del sistema, y comprobar que la preferencia permanece al recargar. |
+| HU-07 | Configuración | Cambiar entre tema claro, oscuro y del sistema, y comprobar que cada cuenta conserva su propia preferencia. |
 
 ## Relación entre diseño y código
 
-La cuenta representa el saldo disponible de un usuario. Los ingresos y gastos se vinculan con su cuenta. El usuario puede crear varias metas, y el historial de ahorro relaciona cada aporte o retiro con su meta y cuenta. El progreso y el faltante se calculan con el monto objetivo y el acumulado. Dashboard y Estadísticas presentan resúmenes de estos datos. Configuración guarda el tema en el navegador.
+La cuenta representa el saldo disponible de un usuario. Los ingresos y gastos se vinculan con su cuenta. El usuario puede crear varias metas, y el historial de ahorro relaciona cada aporte o retiro con su meta y cuenta. El progreso y el faltante se calculan con el monto objetivo y el acumulado. Dashboard y Estadísticas presentan resúmenes de estos datos. Configuración guarda el tema en la cuenta del usuario.
 
 Las pantallas PHP presentan cada módulo. Los scripts en `js/` manejan la interacción y los endpoints en `api/` validan o consultan los datos. Las pantallas privadas reutilizan el menú y la validación de sesión de `config/`.
 

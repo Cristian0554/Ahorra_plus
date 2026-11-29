@@ -50,7 +50,7 @@ $balance_neto = $ingresos_mes - $gastos_mes;
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <script src="js/tema.js?v=1"></script>
+    <script src="js/tema.js?v=2" data-preferencia="<?= htmlspecialchars($tema_usuario, ENT_QUOTES, 'UTF-8') ?>"></script>
     <link rel="stylesheet" href="css/tema.css?v=1">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ahorra+ | Movimientos</title>
@@ -61,6 +61,7 @@ $balance_neto = $ingresos_mes - $gastos_mes;
         <?php include __DIR__ . '/css/responsive.css'; ?>
     </style>
     <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/avisos.css?v=1">
 </head>
 <body>
 
@@ -249,8 +250,9 @@ $balance_neto = $ingresos_mes - $gastos_mes;
         </div>
     </div>
 
-    <script src="js/sesion.js?v=1"></script>
-    <script src="js/movimientos.js?v=5"></script>
+    <script src="js/avisos.js?v=1"></script>
+    <script src="js/sesion.js?v=3"></script>
+    <script src="js/movimientos.js?v=6"></script>
     <script src="js/responsive.js?v=2"></script>
     <script src="js/dinero.js?v=1"></script>
     <script src="js/recarga-local.js?v=1"></script>

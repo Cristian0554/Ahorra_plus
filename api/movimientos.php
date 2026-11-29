@@ -199,7 +199,7 @@ try {
     $cuenta = $stmtCuenta->fetch(PDO::FETCH_ASSOC);
 
     if (!$cuenta) {
-        $pdo->prepare("INSERT INTO cuenta (ID_USUARIO, NOMBRE_CUENTA, SALDO) VALUES (:user, 'Cuenta Principal', 0.00)")
+        $pdo->prepare("INSERT INTO cuenta (ID_USUARIO, NOMBRE, TIPO, SALDO) VALUES (:user, 'Cuenta Principal', 'EFECTIVO', 0.00)")
             ->execute(array('user' => $id_usuario));
         $id_cuenta        = (int)$pdo->lastInsertId();
         $saldo_disponible = 0.0;

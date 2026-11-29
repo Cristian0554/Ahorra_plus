@@ -8,6 +8,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const btnCerrarEditar = document.getElementById('btnCerrarEditarPerfil');
     const btnCancelarEditar = document.getElementById('btnCancelarEditarPerfil');
     const formEditarPerfil = document.getElementById('formEditarPerfil');
+    const telefono = document.getElementById('telefonoPerfil');
+    telefono.addEventListener('input', () => {
+        const valor = telefono.value.replace(/[^0-9]/g, '').slice(0, 10);
+        if (telefono.value !== valor) telefono.value = valor;
+    });
 
     /**
      * Muestra el formulario sin salir de la ficha de perfil.
@@ -30,7 +35,13 @@ document.addEventListener("DOMContentLoaded", function () {
         formEditarPerfil.addEventListener('submit', async function (e) {
             e.preventDefault();
 
-            if (!confirm("¿Estás seguro de que deseas actualizar tu información personal?")) {
+            if (telefono.value !== telefono.defaultValue && !/^[0-9]{10}$/.test(telefono.value)) {
+                await avisos.mostrar('El teléfono debe contener exactamente 10 dígitos.', 'Revisa el teléfono');
+                telefono.focus();
+                return;
+            }
+
+            if (!await avisos.confirmar("¿Estás seguro de que deseas actualizar tu información personal?")) {
                 return;
             }
 
@@ -48,7 +59,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 const texto = await res.text();
                 if (texto.includes('/aes.js') || texto.includes('toNumbers(')) {
-                    alert("Se renovó la seguridad del servidor. La página se recargará; vuelve a intentarlo.");
+                    await avisos.mostrar("Se renovó la seguridad del servidor. La página se recargará; vuelve a intentarlo.");
                     window.location.reload();
                     return;
                 }
@@ -58,12 +69,12 @@ document.addEventListener("DOMContentLoaded", function () {
                     cerrarModal();
                     window.location.reload();
                 } else {
-                    alert('Error: ' + data.mensaje);
+                    await avisos.mostrar(data.mensaje, 'No se pudo completar la acción');
                     btnGuardar.disabled = false;
                     btnGuardar.textContent = 'Guardar cambios';
                 }
             } catch (err) {
-                alert('Error de conexión al actualizar el perfil. Intenta nuevamente.');
+                await avisos.mostrar('Error de conexión al actualizar el perfil. Intenta nuevamente.');
                 btnGuardar.disabled = false;
                 btnGuardar.textContent = 'Guardar cambios';
             }

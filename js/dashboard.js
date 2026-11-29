@@ -311,7 +311,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 try {
                     data = JSON.parse(texto);
                 } catch (parseErr) {
-                    alert("Respuesta real del servidor (HTTP " + res.status + "):\n" + texto.substring(0, 350));
+                    await avisos.mostrar('El servidor devolvió una respuesta inesperada (HTTP ' + res.status + ').', 'No se pudo guardar');
                     return;
                 }
 
@@ -320,10 +320,10 @@ document.addEventListener("DOMContentLoaded", function () {
                     formMov.reset();
                     await cargarDashboard();
                 } else {
-                    alert('Error: ' + data.mensaje);
+                    await avisos.mostrar(data.mensaje, 'No se pudo completar la acción');
                 }
             } catch (err) {
-                alert('Fallo de red: ' + err.message);
+                await avisos.mostrar('Fallo de red: ' + err.message);
             } finally {
                 btnSubmit.disabled = false;
                 btnSubmit.textContent = (tipoActual === 'gasto') ? 'Guardar gasto' : 'Guardar ingreso';

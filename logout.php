@@ -17,6 +17,7 @@ if (ini_get("session.use_cookies")) {
 session_destroy();
 
 // Redirigir de vuelta al inicio de sesión
-header("Location: index.php");
+header('Cache-Control: no-store, private');
+header("Location: index.html");
 exit();
 ?>

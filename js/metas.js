@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Si el hosting devuelve el reto aes.js, recargar la página para renovar la cookie
         if (texto.includes('/aes.js') || texto.includes('toNumbers(')) {
-            alert("Se renovó la seguridad del servidor. La página se actualizará; vuelve a intentar.");
+            await avisos.mostrar("Se renovó la seguridad del servidor. La página se actualizará; vuelve a intentar.");
             window.location.reload();
             return null;
         }
@@ -80,12 +80,12 @@ document.addEventListener("DOMContentLoaded", function () {
                     formNuevaMeta.reset();
                     window.location.reload();
                 } else {
-                    alert('Error: ' + data.mensaje);
+                    await avisos.mostrar(data.mensaje, 'No se pudo completar la acción');
                     btnSubmit.disabled = false;
                     btnSubmit.textContent = 'Crear meta';
                 }
             } catch (err) {
-                alert(err.message);
+                await avisos.mostrar(err.message, 'No se pudo completar la acción');
                 btnSubmit.disabled = false;
                 btnSubmit.textContent = 'Crear meta';
             }
@@ -134,12 +134,12 @@ document.addEventListener("DOMContentLoaded", function () {
                     cerrarModalAbono();
                     window.location.reload();
                 } else {
-                    alert('Error: ' + data.mensaje);
+                    await avisos.mostrar(data.mensaje, 'No se pudo completar la acción');
                     btnSubmitAbono.disabled = false;
                     btnSubmitAbono.textContent = 'Confirmar ahorro';
                 }
             } catch (err) {
-                alert(err.message);
+                await avisos.mostrar(err.message, 'No se pudo completar la acción');
                 btnSubmitAbono.disabled = false;
                 btnSubmitAbono.textContent = 'Confirmar ahorro';
             }
@@ -198,12 +198,12 @@ document.addEventListener("DOMContentLoaded", function () {
                     cerrarModalRetiro();
                     window.location.reload();
                 } else {
-                    alert('Error: ' + data.mensaje);
+                    await avisos.mostrar(data.mensaje, 'No se pudo completar la acción');
                     btnSubmitRetiro.disabled = false;
                     btnSubmitRetiro.textContent = 'Confirmar retiro';
                 }
             } catch (err) {
-                alert(err.message);
+                await avisos.mostrar(err.message, 'No se pudo completar la acción');
                 btnSubmitRetiro.disabled = false;
                 btnSubmitRetiro.textContent = 'Confirmar retiro';
             }
@@ -217,7 +217,7 @@ document.addEventListener("DOMContentLoaded", function () {
         btn.addEventListener('click', async function () {
             const idMeta = this.getAttribute('data-id');
             const nombreMeta = this.getAttribute('data-nombre');
-            if (confirm(`¿Deseas eliminar la meta "${nombreMeta}"? Si tiene saldo ahorrado, regresará a tu cuenta disponible.`)) {
+            if (await avisos.confirmar(`¿Deseas eliminar la meta "${nombreMeta}"? Si tiene saldo ahorrado, regresará a tu cuenta disponible.`, 'Eliminar')) {
                 try {
                     const formData = new FormData();
                     formData.append('accion', 'eliminar');
@@ -229,10 +229,10 @@ document.addEventListener("DOMContentLoaded", function () {
                     if (data.status === 'success') {
                         window.location.reload();
                     } else {
-                        alert('Error: ' + data.mensaje);
+                        await avisos.mostrar(data.mensaje, 'No se pudo completar la acción');
                     }
                 } catch (err) {
-                    alert(err.message);
+                    await avisos.mostrar(err.message, 'No se pudo completar la acción');
                 }
             }
         });

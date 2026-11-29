@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $nombre    = isset($_POST['nombre']) ? trim($_POST['nombre']) : '';
 $email     = isset($_POST['email']) ? trim($_POST['email']) : '';
-$telefono  = isset($_POST['telefono']) ? trim($_POST['telefono']) : '';
+$telefono  = $_POST['telefono'] ?? null;
 $ciudad    = isset($_POST['ciudad']) ? trim($_POST['ciudad']) : '';
 $fecha_nac = isset($_POST['fecha_nacimiento']) ? trim($_POST['fecha_nacimiento']) : '';
 $moneda    = isset($_POST['moneda']) ? trim($_POST['moneda']) : 'COP — Peso colombiano';
@@ -56,9 +56,19 @@ try {
         'id'     => $id_usuario
     );
 
-    if (in_array('TELEFONO', $columnas_db)) {
-        $campos_set[] = "TELEFONO = :telefono";
-        $params['telefono'] = $telefono;
+    if (in_array('TELEFONO', $columnas_db) && $telefono !== null) {
+        // Conserva los teléfonos antiguos si el usuario solo cambia otro dato.
+        if (!is_string($telefono) || !preg_match('/^[0-9]{10}$/D', $telefono)) {
+            $stmtTelefono = $pdo->prepare('SELECT TELEFONO FROM usuario WHERE ID_USUARIO = :id');
+            $stmtTelefono->execute(['id' => $id_usuario]);
+            if ($telefono !== $stmtTelefono->fetchColumn()) {
+                echo json_encode(['status' => 'error', 'mensaje' => 'El teléfono debe contener exactamente 10 dígitos.']);
+                exit();
+            }
+        } else {
+            $campos_set[] = 'TELEFONO = :telefono';
+            $params['telefono'] = $telefono;
+        }
     }
     if (in_array('CIUDAD', $columnas_db)) {
         $campos_set[] = "CIUDAD = :ciudad";

@@ -72,7 +72,7 @@ try {
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <script src="js/tema.js?v=1"></script>
+    <script src="js/tema.js?v=2" data-preferencia="<?= htmlspecialchars($tema_usuario, ENT_QUOTES, 'UTF-8') ?>"></script>
     <link rel="stylesheet" href="css/tema.css?v=1">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ahorra+ | Mi Perfil</title>
@@ -84,6 +84,7 @@ try {
         <?php include __DIR__ . '/css/responsive.css'; ?>
     </style>
     <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/avisos.css?v=1">
 </head>
 <body>
 
@@ -213,8 +214,10 @@ try {
 
                 <div class="form-row-2">
                     <div>
-                        <label class="campo-label">Teléfono</label>
-                        <input type="text" name="telefono" class="campo-input" placeholder="+57 310 456 7890" value="<?php echo htmlspecialchars($telefono_val); ?>">
+                        <label class="campo-label" for="telefonoPerfil">Teléfono</label>
+                        <input type="tel" id="telefonoPerfil" name="telefono" class="campo-input"
+                               inputmode="numeric" maxlength="10" autocomplete="tel-national"
+                               placeholder="3104567890" value="<?php echo htmlspecialchars($telefono_val); ?>">
                     </div>
                     <div>
                         <label class="campo-label">Ciudad</label>
@@ -246,8 +249,9 @@ try {
         </div>
     </div>
 
-    <script src="js/sesion.js?v=1"></script>
-    <script src="js/perfil.js?v=2"></script>
+    <script src="js/avisos.js?v=1"></script>
+    <script src="js/sesion.js?v=3"></script>
+    <script src="js/perfil.js?v=4"></script>
     <script src="js/responsive.js?v=2"></script>
     <script src="js/recarga-local.js?v=1"></script>
 </body>

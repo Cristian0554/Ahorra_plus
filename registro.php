@@ -7,15 +7,23 @@ session_start();
 require_once 'config/conexion.php';
 
 $mensaje_error = '';
+$fecha_nacimiento = '';
+$hoy = date('Y-m-d');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $nombre           = trim($_POST['nombre'] ?? '');
     $email            = trim($_POST['email'] ?? '');
     $telefono         = trim($_POST['telefono'] ?? '');
+    $fecha_nacimiento = is_string($_POST['fecha_nacimiento'] ?? null) ? trim($_POST['fecha_nacimiento']) : '';
     $password         = $_POST['password'] ?? '';
     $confirm_password = $_POST['confirm_password'] ?? '';
     $terminos         = isset($_POST['terminos']);
+
+    // Valida una fecha real dentro del rango que acepta MySQL y que no sea futura.
+    $fecha_valida = preg_match('/^([1-9][0-9]{3})-([0-9]{2})-([0-9]{2})$/D', $fecha_nacimiento, $partes_fecha)
+        && checkdate((int)$partes_fecha[2], (int)$partes_fecha[3], (int)$partes_fecha[1])
+        && $fecha_nacimiento <= $hoy;
 
     // Validaciones de campos
     if (empty($nombre) || empty($email) || empty($telefono) || empty($password) || empty($confirm_password)) {
@@ -24,6 +32,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $mensaje_error = "El correo electrónico no es válido.";
     } elseif (!preg_match('/^[0-9\s\+\-]{7,20}$/', $telefono)) {
         $mensaje_error = "Ingresa un número de teléfono válido (mínimo 7 dígitos).";
+    } elseif (!$fecha_valida) {
+        $mensaje_error = "Ingresa una fecha de nacimiento válida que no sea futura.";
     } elseif ($password !== $confirm_password) {
         $mensaje_error = "Las contraseñas no coinciden.";
     } elseif (!$terminos) {
@@ -47,15 +57,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     // Encriptar la contraseña e insertar
                     $passwordHash = password_hash($password, PASSWORD_BCRYPT);
 
-                    $sql = "INSERT INTO usuario (NOMBRE, CORREO, TELEFONO, PASSWORD_HASH, FECHA_REGISTRO, ESTADO) 
-                            VALUES (:nombre, :correo, :telefono, :pass_hash, NOW(), 'ACTIVO')";
+                    $sql = "INSERT INTO usuario (NOMBRE, CORREO, TELEFONO, PASSWORD_HASH, FECHA_NACIMIENTO, FECHA_REGISTRO, ESTADO)
+                            VALUES (:nombre, :correo, :telefono, :pass_hash, :fecha_nacimiento, NOW(), 'ACTIVO')";
                     
                     $stmt = $pdo->prepare($sql);
                     $stmt->execute([
                         'nombre'    => $nombre,
                         'correo'    => $email,
                         'telefono'  => $telefono,
-                        'pass_hash' => $passwordHash
+                        'pass_hash' => $passwordHash,
+                        'fecha_nacimiento' => $fecha_nacimiento
                     ]);
 
                     // Redirigir al login
@@ -161,6 +172,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <span class="error-campo" id="error-telefono"></span>
 </div>
 
+                    <div class="grupo-input">
+                        <label for="fecha_nacimiento">Fecha de nacimiento</label>
+                        <div class="input-con-icono">
+                            <i data-lucide="calendar" class="icono-izquierdo" aria-hidden="true"></i>
+                            <input type="date" id="fecha_nacimiento" name="fecha_nacimiento"
+                                   min="1000-01-01" max="<?= htmlspecialchars($hoy, ENT_QUOTES, 'UTF-8') ?>"
+                                   value="<?= htmlspecialchars($fecha_nacimiento, ENT_QUOTES, 'UTF-8') ?>"
+                                   autocomplete="bday" aria-describedby="error-fecha_nacimiento" required>
+                        </div>
+                        <span class="error-campo" id="error-fecha_nacimiento"></span>
+                    </div>
+
                     <!-- Campo: Contraseña -->
                     <div class="grupo-input">
                         <label for="password">Contraseña</label>
@@ -223,7 +246,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <script>
         lucide.createIcons();
     </script>
-    <script src="js/auth.js"></script>
+    <script src="js/auth.js?v=2"></script>
     <script src="js/recarga-local.js?v=1"></script>
 </body>
 </html>

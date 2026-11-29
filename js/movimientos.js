@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
         const texto = await res.text();
         if (texto.includes('/aes.js') || texto.includes('toNumbers(')) {
-            alert("Se renovó la seguridad del servidor. La página se recargará; vuelve a intentarlo.");
+            await avisos.mostrar("Se renovó la seguridad del servidor. La página se recargará; vuelve a intentarlo.");
             window.location.reload();
             return null;
         }
@@ -102,7 +102,7 @@ document.addEventListener("DOMContentLoaded", function () {
             e.preventDefault();
 
             // Confirmación solicitada antes de guardar los cambios
-            if (!confirm("¿Estás seguro de que deseas guardar los cambios realizados en este movimiento?")) {
+            if (!await avisos.confirmar("¿Estás seguro de que deseas guardar los cambios realizados en este movimiento?")) {
                 return;
             }
 
@@ -119,12 +119,12 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (data.status === 'success') {
                     window.location.reload();
                 } else {
-                    alert('Error: ' + data.mensaje);
+                    await avisos.mostrar(data.mensaje, 'No se pudo completar la acción');
                     btnSave.disabled = false;
                     btnSave.textContent = 'Guardar cambios';
                 }
             } catch (err) {
-                alert(err.message);
+                await avisos.mostrar(err.message, 'No se pudo completar la acción');
                 btnSave.disabled = false;
                 btnSave.textContent = 'Guardar cambios';
             }
@@ -138,7 +138,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const tipo = this.getAttribute('data-tipo');
             const desc = this.getAttribute('data-desc');
 
-            if (confirm(`¿Estás seguro de eliminar definitivamente el movimiento "${desc}"? Se borrará de la base de datos y se ajustará tu saldo.`)) {
+            if (await avisos.confirmar(`¿Estás seguro de eliminar definitivamente el movimiento "${desc}"? Se borrará de la base de datos y se ajustará tu saldo.`, 'Eliminar')) {
                 try {
                     const formData = new FormData();
                     formData.append('accion', 'eliminar');
@@ -151,10 +151,10 @@ document.addEventListener("DOMContentLoaded", function () {
                     if (data.status === 'success') {
                         window.location.reload();
                     } else {
-                        alert('Error: ' + data.mensaje);
+                        await avisos.mostrar(data.mensaje, 'No se pudo completar la acción');
                     }
                 } catch (err) {
-                    alert(err.message);
+                    await avisos.mostrar(err.message, 'No se pudo completar la acción');
                 }
             }
         });
