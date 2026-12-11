@@ -1,82 +1,23 @@
 <?php
-// HU-01. Valida los datos y almacena una huella de la contraseña.
-// registro.php
+// HU-01. Controlador del registro y renderizado del formulario.
 session_start();
-
-// Carga la conexión
-require_once 'config/conexion.php';
+require_once __DIR__ . '/config/conexion.php';
+require_once __DIR__ . '/backend/servicios/AutenticacionServicio.php';
 
 $mensaje_error = '';
-$fecha_nacimiento = '';
+$fecha_nacimiento = is_string($_POST['fecha_nacimiento'] ?? null) ? trim($_POST['fecha_nacimiento']) : '';
 $hoy = date('Y-m-d');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
-    $nombre           = trim($_POST['nombre'] ?? '');
-    $email            = trim($_POST['email'] ?? '');
-    $telefono         = trim($_POST['telefono'] ?? '');
-    $fecha_nacimiento = is_string($_POST['fecha_nacimiento'] ?? null) ? trim($_POST['fecha_nacimiento']) : '';
-    $password         = $_POST['password'] ?? '';
-    $confirm_password = $_POST['confirm_password'] ?? '';
-    $terminos         = isset($_POST['terminos']);
-
-    // Valida una fecha real dentro del rango que acepta MySQL y que no sea futura.
-    $fecha_valida = preg_match('/^([1-9][0-9]{3})-([0-9]{2})-([0-9]{2})$/D', $fecha_nacimiento, $partes_fecha)
-        && checkdate((int)$partes_fecha[2], (int)$partes_fecha[3], (int)$partes_fecha[1])
-        && $fecha_nacimiento <= $hoy;
-
-    // Validaciones de campos
-    if (empty($nombre) || empty($email) || empty($telefono) || empty($password) || empty($confirm_password)) {
-        $mensaje_error = "Todos los campos, incluido el teléfono, son obligatorios.";
-    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $mensaje_error = "El correo electrónico no es válido.";
-    } elseif (!preg_match('/^[0-9\s\+\-]{7,20}$/', $telefono)) {
-        $mensaje_error = "Ingresa un número de teléfono válido (mínimo 7 dígitos).";
-    } elseif (!$fecha_valida) {
-        $mensaje_error = "Ingresa una fecha de nacimiento válida que no sea futura.";
-    } elseif ($password !== $confirm_password) {
-        $mensaje_error = "Las contraseñas no coinciden.";
-    } elseif (!$terminos) {
-        $mensaje_error = "Debes aceptar los términos y condiciones.";
-    } else {
-        try {
-            // Verificar si el correo ya existe
-            $stmt = $pdo->prepare("SELECT ID_USUARIO FROM usuario WHERE CORREO = :correo");
-            $stmt->execute(['correo' => $email]);
-
-            if ($stmt->fetch()) {
-                $mensaje_error = "El correo electrónico ya está registrado.";
-            } else {
-                // Verificar si el teléfono ya existe
-                $stmtTel = $pdo->prepare("SELECT ID_USUARIO FROM usuario WHERE TELEFONO = :telefono");
-                $stmtTel->execute(['telefono' => $telefono]);
-
-                if ($stmtTel->fetch()) {
-                    $mensaje_error = "El número de teléfono ya está registrado con otra cuenta.";
-                } else {
-                    // Encriptar la contraseña e insertar
-                    $passwordHash = password_hash($password, PASSWORD_BCRYPT);
-
-                    $sql = "INSERT INTO usuario (NOMBRE, CORREO, TELEFONO, PASSWORD_HASH, FECHA_NACIMIENTO, FECHA_REGISTRO, ESTADO)
-                            VALUES (:nombre, :correo, :telefono, :pass_hash, :fecha_nacimiento, NOW(), 'ACTIVO')";
-                    
-                    $stmt = $pdo->prepare($sql);
-                    $stmt->execute([
-                        'nombre'    => $nombre,
-                        'correo'    => $email,
-                        'telefono'  => $telefono,
-                        'pass_hash' => $passwordHash,
-                        'fecha_nacimiento' => $fecha_nacimiento
-                    ]);
-
-                    // Redirigir al login
-                    header("Location: login.php?registro=exito");
-                    exit();
-                }
-            }
-        } catch (PDOException $e) {
-            $mensaje_error = "Error al registrar en la base de datos: " . $e->getMessage();
-        }
+    try {
+        registrarUsuario(new AccesoRepositorio($pdo), $_POST, $fecha_nacimiento, $hoy);
+        header('Location: login.php?registro=exito');
+        exit;
+    } catch (DatosInvalidos $error) {
+        $mensaje_error = $error->getMessage();
+    } catch (PDOException $error) {
+        error_log('AhorraPlus registro: ' . $error->getMessage());
+        $mensaje_error = 'No se pudo registrar la cuenta. Intenta nuevamente.';
     }
 }
 ?>

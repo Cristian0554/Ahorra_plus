@@ -1,59 +1,29 @@
 <?php
-// HU-01. Verifica la contraseña antes de iniciar la sesión privada.
-// login.php
+// HU-01. Controlador de inicio de sesión y renderizado del formulario.
 session_start();
-
-// Carga la conexión a la base de datos
-require_once 'config/conexion.php';
+require_once __DIR__ . '/config/conexion.php';
+require_once __DIR__ . '/backend/servicios/AutenticacionServicio.php';
 
 $mensaje_error = '';
 $mensaje_exito = '';
-
-// Si viene redirigido desde un registro exitoso
-if (isset($_GET['registro']) && $_GET['registro'] === 'exito') {
-    $mensaje_exito = "¡Cuenta creada con éxito! Por favor inicia sesión.";
+if (($_GET['registro'] ?? '') === 'exito') {
+    $mensaje_exito = '¡Cuenta creada con éxito! Por favor inicia sesión.';
 }
 
-// Procesar el inicio de sesión
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
-    $email    = trim($_POST['email'] ?? '');
-    $password = $_POST['password'] ?? '';
-
-    if (empty($email) || empty($password)) {
-        $mensaje_error = "Por favor ingresa tu correo y contraseña.";
-    } else {
-        try {
-            // Buscar al usuario por correo en la BD
-            $stmt = $pdo->prepare("SELECT ID_USUARIO, NOMBRE, CORREO, PASSWORD_HASH, ESTADO FROM usuario WHERE CORREO = :correo");
-            $stmt->execute(['correo' => $email]);
-            $usuario = $stmt->fetch();
-
-            if ($usuario) {
-                if ($usuario['ESTADO'] !== 'ACTIVO') {
-                    $mensaje_error = "Tu cuenta está inactiva o suspendida.";
-                } elseif (password_verify($password, $usuario['PASSWORD_HASH'])) {
-                    
-                    // ¡Inicio de sesión correcto! Guardamos los datos en la sesión
-                    $_SESSION['usuario_id']     = $usuario['ID_USUARIO'];
-                    $_SESSION['usuario_nombre'] = $usuario['NOMBRE'];
-                    $_SESSION['usuario_email']  = $usuario['CORREO'];
-
-                    // Redirigir al archivo temporal dentro de la carpeta 'prueba'
-                    header("Location: dashboard.php");
-                    exit();
-
-                } else {
-                    $mensaje_error = "La contraseña es incorrecta.";
-                }
-            } else {
-                $mensaje_error = "No existe una cuenta con este correo.";
-            }
-
-        } catch (PDOException $e) {
-            header("Location: error_conexion.html");
-            exit();
-        }
+    try {
+        $usuario = autenticarUsuario(new AccesoRepositorio($pdo), $_POST);
+        session_regenerate_id(true);
+        $_SESSION['usuario_id'] = $usuario['ID_USUARIO'];
+        $_SESSION['usuario_nombre'] = $usuario['NOMBRE'];
+        $_SESSION['usuario_email'] = $usuario['CORREO'];
+        header('Location: dashboard.php');
+        exit;
+    } catch (DatosInvalidos $error) {
+        $mensaje_error = $error->getMessage();
+    } catch (PDOException $error) {
+        header('Location: error_conexion.html');
+        exit;
     }
 }
 ?>

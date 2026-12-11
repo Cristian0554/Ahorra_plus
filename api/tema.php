@@ -24,9 +24,9 @@ if (!in_array($tema, ['claro', 'oscuro', 'sistema'], true)) {
     exit;
 }
 require_once __DIR__ . '/../config/conexion.php';
+require_once __DIR__ . '/../backend/servicios/TemaServicio.php';
 try {
-    $stmt = $pdo->prepare('UPDATE usuario SET TEMA = :tema WHERE ID_USUARIO = :id');
-    $stmt->execute(['tema' => $tema, 'id' => $id_usuario]);
+    guardarTema(new TemaRepositorio($pdo), $id_usuario, $tema);
     echo json_encode(['status' => 'success']);
 } catch (PDOException $error) {
     error_log('Ahorra+: no se pudo guardar el tema. Código: ' . $error->getCode());

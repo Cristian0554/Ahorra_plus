@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/backend/repositorios/PaginasRepositorio.php';
 // HU-04. Muestra el objetivo, el avance y cuánto dinero falta para cada meta.
 // Consulta el saldo y las metas, calcula el avance y presenta los formularios de ahorro.
 require_once __DIR__ . '/config/sesion-pagina.php';
@@ -15,7 +16,7 @@ $iniciales = inicialesUsuario(explode(' ', trim($nombre_usuario)));
 // Consultar saldo disponible actual en cuenta
 $saldo_disponible = 0.0;
 try {
-    $stmtSaldo = $pdo->prepare("SELECT COALESCE(SUM(SALDO), 0) FROM cuenta WHERE ID_USUARIO = :id");
+    $stmtSaldo = PaginasRepositorio::saldoDisponible($pdo);
     $stmtSaldo->execute(['id' => $id_usuario]);
     $saldo_disponible = (float)$stmtSaldo->fetchColumn();
 } catch (Exception $e) {}
@@ -28,7 +29,7 @@ $completadas    = 0;
 $proximo_venc   = null;
 
 try {
-    $stmt = $pdo->prepare("SELECT * FROM meta WHERE ID_USUARIO = :id ORDER BY ID_META DESC");
+    $stmt = PaginasRepositorio::listarMetas($pdo);
     $stmt->execute(['id' => $id_usuario]);
     $metas = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -83,6 +84,7 @@ $estilos_categoria = [
     </style>
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="css/avisos.css?v=1">
+    <meta name="csrf-escritura" content="<?= htmlspecialchars($_SESSION['csrf_escritura'], ENT_QUOTES, 'UTF-8') ?>">
 </head>
 <body>
 
@@ -240,18 +242,18 @@ $estilos_categoria = [
             <form id="formNuevaMeta" class="modal-meta-body">
                 <div class="form-row-2">
                     <div>
-                        <label class="campo-label">Nombre de la meta</label>
-                        <input type="text" name="nombre_meta" class="campo-input" placeholder="Ej. Viaje a Europa" required>
+                        <label class="campo-label" for="campo-nombre_meta">Nombre de la meta</label>
+                        <input type="text" id="campo-nombre_meta" name="nombre_meta" class="campo-input" placeholder="Ej. Viaje a Europa" required>
                     </div>
                     <div>
-                        <label class="campo-label">Monto objetivo</label>
-                        <input type="text" inputmode="decimal" data-dinero name="monto_objetivo" class="campo-input" placeholder="5.000" required>
+                        <label class="campo-label" for="campo-monto_objetivo">Monto objetivo</label>
+                        <input type="text" inputmode="decimal" data-dinero id="campo-monto_objetivo" name="monto_objetivo" class="campo-input" placeholder="5.000" required>
                     </div>
                 </div>
 
-                <label class="campo-label">Categoría</label>
+                <span class="campo-label" id="etiquetaCategoriaMeta">Categoría</span>
                 <input type="hidden" name="categoria" id="inputCategoriaMeta" value="Vacaciones">
-                <div class="categorias-grid-modal">
+                <div class="categorias-grid-modal" role="group" aria-labelledby="etiquetaCategoriaMeta">
                     <button type="button" class="cat-opcion-btn seleccionada" data-cat="Vacaciones">
                         <span class="cat-emoji">🏖️</span>
                         <span class="cat-texto">Vacaciones</span>
@@ -288,12 +290,12 @@ $estilos_categoria = [
 
                 <div class="form-row-2">
                     <div>
-                        <label class="campo-label">Fecha límite</label>
-                        <input type="date" name="fecha_limite" class="campo-input">
+                        <label class="campo-label" for="campo-fecha_limite">Fecha límite</label>
+                        <input type="date" id="campo-fecha_limite" name="fecha_limite" class="campo-input">
                     </div>
                     <div>
-                        <label class="campo-label">Notas</label>
-                        <input type="text" name="notas" class="campo-input" placeholder="Descripción opcional...">
+                        <label class="campo-label" for="campo-notas">Notas</label>
+                        <input type="text" id="campo-notas" name="notas" class="campo-input" placeholder="Descripción opcional...">
                     </div>
                 </div>
 
@@ -326,8 +328,8 @@ $estilos_categoria = [
                 </div>
 
                 <div style="margin-bottom: 16px;">
-                    <label class="campo-label">Monto a abonar ($)</label>
-                    <input type="text" inputmode="decimal" data-dinero data-max="<?php echo $saldo_disponible; ?>" name="monto_abono" class="campo-input" placeholder="Ej: 150.000" required>
+                    <label class="campo-label" for="campo-monto_abono">Monto a abonar ($)</label>
+                    <input type="text" inputmode="decimal" data-dinero data-max="<?php echo $saldo_disponible; ?>" id="campo-monto_abono" name="monto_abono" class="campo-input" placeholder="Ej: 150.000" required>
                 </div>
                 <div class="modal-meta-footer">
                     <button type="button" class="btn-cancelar-meta" id="btnCancelarAbono">Cancelar</button>
@@ -360,7 +362,7 @@ $estilos_categoria = [
                 </div>
 
                 <div style="margin-bottom: 16px;">
-                    <label class="campo-label">Monto a retirar hacia tu cuenta ($)</label>
+                    <label class="campo-label" for="inputMontoRetiro">Monto a retirar hacia tu cuenta ($)</label>
                     <input type="text" inputmode="decimal" data-dinero name="monto_retiro" id="inputMontoRetiro" class="campo-input" placeholder="Ej: 50.000" required>
                 </div>
                 <div class="modal-meta-footer">
@@ -375,7 +377,7 @@ $estilos_categoria = [
 
     <script src="js/avisos.js?v=1"></script>
     <script src="js/sesion.js?v=3" data-aviso-largo></script>
-    <script src="js/metas.js?v=7"></script>
+    <script src="js/metas.js?v=8"></script>
     <script src="js/responsive.js?v=2"></script>
     <script src="js/dinero.js?v=1"></script>
     <script src="js/recarga-local.js?v=1"></script>

@@ -10,7 +10,7 @@ header('Content-Type: application/json; charset=UTF-8');
 header('Cache-Control: no-store');
 
 $raiz = dirname(__DIR__);
-$patrones = ['*.php', '*.css', '*.js', 'api/*.php', 'config/*.php', 'css/*.css', 'js/*.js'];
+$patrones = ['*.php', '*.html', 'backend/servicios/*.php', 'backend/repositorios/*.php', '*.css', '*.js', 'api/*.php', 'config/*.php', 'css/*.css', 'js/*.js'];
 $huella = hash_init('sha256');
 
 foreach ($patrones as $patron) {

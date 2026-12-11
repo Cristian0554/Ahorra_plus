@@ -298,6 +298,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 const formData = new FormData(formMov);
                 const res = await fetch('api/movimientos.php', {
                     method: 'POST',
+                    headers: { 'X-CSRF-Token': document.querySelector('meta[name="csrf-escritura"]').content },
                     credentials: 'same-origin',
                     body: formData
                 });

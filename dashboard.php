@@ -70,6 +70,7 @@ $iniciales = inicialesUsuario($partes_nombre);
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="css/avisos.css?v=1">
+    <meta name="csrf-escritura" content="<?= htmlspecialchars($_SESSION['csrf_escritura'], ENT_QUOTES, 'UTF-8') ?>">
 </head>
 <body>
 
@@ -252,17 +253,17 @@ $iniciales = inicialesUsuario($partes_nombre);
                 <input type="hidden" name="tipo" id="inputTipoMovDash" value="ingreso">
 
                 <div style="margin-bottom: 14px;">
-                    <label class="campo-label">Monto ($)</label>
-                    <input type="text" inputmode="decimal" data-dinero name="monto" class="campo-input" placeholder="Ej: 120.000" required>
+                    <label class="campo-label" for="campo-monto">Monto ($)</label>
+                    <input type="text" inputmode="decimal" data-dinero id="campo-monto" name="monto" class="campo-input" placeholder="Ej: 120.000" required>
                 </div>
 
                 <div style="margin-bottom: 14px;">
-                    <label class="campo-label">Descripción</label>
+                    <label class="campo-label" for="inputDescMovDash">Descripción</label>
                     <input type="text" name="descripcion" id="inputDescMovDash" class="campo-input" placeholder="Ej: Pago de nómina" required>
                 </div>
 
                 <div style="margin-bottom: 16px;">
-                    <label class="campo-label">Categoría</label>
+                    <label class="campo-label" for="selectCategoriaMovDash">Categoría</label>
                     <select name="id_categoria" id="selectCategoriaMovDash" class="campo-input"></select>
                 </div>
 
@@ -282,7 +283,7 @@ $iniciales = inicialesUsuario($partes_nombre);
     <script src="js/avisos.js?v=1"></script>
     <script src="js/sesion.js?v=3"></script>
     <script src="js/series-grafico.js?v=1"></script>
-    <script src="js/dashboard.js?v=8"></script>
+    <script src="js/dashboard.js?v=9"></script>
     <script src="js/responsive.js?v=2"></script>
     <script src="js/dinero.js?v=1"></script>
     <script src="js/recarga-local.js?v=1"></script>

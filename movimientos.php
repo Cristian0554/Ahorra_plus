@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/backend/repositorios/PaginasRepositorio.php';
 // HU-03. Presenta el historial y el formulario para editar monto, descripción y fecha.
 // Carga los ingresos y gastos para mostrar el historial y sus acciones de edición.
 require_once __DIR__ . '/config/sesion-pagina.php';
@@ -17,29 +18,15 @@ $gastos_mes   = 0.0;
 $movimientos  = [];
 
 try {
-    $stmtIngMes = $pdo->prepare("SELECT COALESCE(SUM(MONTO), 0) FROM ingreso WHERE ID_USUARIO = :id AND MONTH(FECHA) = MONTH(CURRENT_DATE()) AND YEAR(FECHA) = YEAR(CURRENT_DATE())");
+    $stmtIngMes = PaginasRepositorio::ingresosMesEnVista($pdo);
     $stmtIngMes->execute(['id' => $id_usuario]);
     $ingresos_mes = (float)$stmtIngMes->fetchColumn();
 
-    $stmtGasMes = $pdo->prepare("SELECT COALESCE(SUM(MONTO), 0) FROM gasto WHERE ID_USUARIO = :id AND MONTH(FECHA) = MONTH(CURRENT_DATE()) AND YEAR(FECHA) = YEAR(CURRENT_DATE())");
+    $stmtGasMes = PaginasRepositorio::gastosMesEnVista($pdo);
     $stmtGasMes->execute(['id' => $id_usuario]);
     $gastos_mes = (float)$stmtGasMes->fetchColumn();
 
-    $sqlMov = "
-        SELECT i.ID_INGRESO AS id, 'ingreso' AS tipo, i.DESCRIPCION AS descripcion,
-               COALESCE(c.NOMBRE, 'Ingreso') AS categoria, i.MONTO AS monto, i.FECHA AS fecha
-        FROM ingreso i
-        LEFT JOIN categoria c ON i.ID_CATEGORIA = c.ID_CATEGORIA
-        WHERE i.ID_USUARIO = :id1
-        UNION ALL
-        SELECT g.ID_GASTO AS id, 'gasto' AS tipo, g.DESCRIPCION AS descripcion,
-               COALESCE(c.NOMBRE, 'Gasto') AS categoria, g.MONTO AS monto, g.FECHA AS fecha
-        FROM gasto g
-        LEFT JOIN categoria c ON g.ID_CATEGORIA = c.ID_CATEGORIA
-        WHERE g.ID_USUARIO = :id2
-        ORDER BY fecha DESC, id DESC
-    ";
-    $stmtMov = $pdo->prepare($sqlMov);
+    $stmtMov = PaginasRepositorio::historialDeMovimientos($pdo);
     $stmtMov->execute(['id1' => $id_usuario, 'id2' => $id_usuario]);
     $movimientos = $stmtMov->fetchAll(PDO::FETCH_ASSOC);
 } catch (Exception $e) {}
@@ -62,6 +49,7 @@ $balance_neto = $ingresos_mes - $gastos_mes;
     </style>
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="css/avisos.css?v=1">
+    <meta name="csrf-escritura" content="<?= htmlspecialchars($_SESSION['csrf_escritura'], ENT_QUOTES, 'UTF-8') ?>">
 </head>
 <body>
 
@@ -128,7 +116,8 @@ $balance_neto = $ingresos_mes - $gastos_mes;
                 </div>
             </div>
 
-            <div class="mov-tabla-wrapper">
+            <p class="mov-tabla-ayuda" id="mov-tabla-ayuda">Desliza la tabla para ver las demás columnas.</p>
+            <div class="mov-tabla-wrapper" tabindex="0" role="region" aria-label="Historial de movimientos" aria-describedby="mov-tabla-ayuda">
                 <table class="mov-tabla">
                     <thead>
                         <tr>
@@ -227,17 +216,17 @@ $balance_neto = $ingresos_mes - $gastos_mes;
                 <input type="hidden" name="tipo" id="editTipoMovimiento">
 
                 <div style="margin-bottom: 14px;">
-                    <label class="campo-label">Descripción</label>
+                    <label class="campo-label" for="editNuevaDescripcion">Descripción</label>
                     <input type="text" name="nueva_descripcion" id="editNuevaDescripcion" class="campo-input" required>
                 </div>
 
                 <div class="form-row-2" style="margin-bottom: 16px;">
                     <div>
-                        <label class="campo-label">Monto ($)</label>
+                        <label class="campo-label" for="editNuevoMonto">Monto ($)</label>
                         <input type="text" inputmode="decimal" data-dinero name="nuevo_monto" id="editNuevoMonto" class="campo-input" required>
                     </div>
                     <div>
-                        <label class="campo-label">Fecha de creación</label>
+                        <label class="campo-label" for="editNuevaFecha">Fecha de creación</label>
                         <input type="date" name="nueva_fecha" id="editNuevaFecha" class="campo-input" required>
                     </div>
                 </div>
@@ -252,7 +241,7 @@ $balance_neto = $ingresos_mes - $gastos_mes;
 
     <script src="js/avisos.js?v=1"></script>
     <script src="js/sesion.js?v=3"></script>
-    <script src="js/movimientos.js?v=6"></script>
+    <script src="js/movimientos.js?v=7"></script>
     <script src="js/responsive.js?v=2"></script>
     <script src="js/dinero.js?v=1"></script>
     <script src="js/recarga-local.js?v=1"></script>

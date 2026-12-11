@@ -166,3 +166,12 @@ html, body {
         margin: 0 auto !important;
     }
 }
+.mov-tabla-ayuda { display: none; }
+@media (max-width: 900px) {
+    .mov-tabla-ayuda {
+        display: block;
+        color: var(--texto-secundario, #475569);
+        margin: 0 0 .6rem;
+        font-size: .85rem;
+    }
+}

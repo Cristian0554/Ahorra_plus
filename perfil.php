@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/backend/repositorios/PaginasRepositorio.php';
 // HU-06. Presenta los datos guardados y el formulario de edición de perfil.
 // Consulta los datos personales y prepara el formulario de edición.
 require_once __DIR__ . '/config/sesion-pagina.php';
@@ -20,7 +21,7 @@ $usuario = array(
 );
 
 try {
-    $stmtUser = $pdo->prepare("SELECT * FROM usuario WHERE ID_USUARIO = :id LIMIT 1");
+    $stmtUser = PaginasRepositorio::datosDePerfil($pdo);
     $stmtUser->execute(array('id' => $id_usuario));
     $rowUser = $stmtUser->fetch(PDO::FETCH_ASSOC);
     if ($rowUser) {
@@ -53,11 +54,11 @@ $cantidad_metas = 0;
 $dias_racha     = 1;
 
 try {
-    $stmtBal = $pdo->prepare("SELECT COALESCE(SUM(SALDO), 0) FROM cuenta WHERE ID_USUARIO = :id");
+    $stmtBal = PaginasRepositorio::saldoDisponible($pdo);
     $stmtBal->execute(array('id' => $id_usuario));
     $balance_total = (float)$stmtBal->fetchColumn();
 
-    $stmtMet = $pdo->prepare("SELECT COUNT(*) FROM meta WHERE ID_USUARIO = :id");
+    $stmtMet = PaginasRepositorio::contarMetas($pdo);
     $stmtMet->execute(array('id' => $id_usuario));
     $cantidad_metas = (int)$stmtMet->fetchColumn();
 
@@ -85,6 +86,7 @@ try {
     </style>
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="css/avisos.css?v=1">
+    <meta name="csrf-escritura" content="<?= htmlspecialchars($_SESSION['csrf_escritura'], ENT_QUOTES, 'UTF-8') ?>">
 </head>
 <body>
 
@@ -203,12 +205,12 @@ try {
             <form id="formEditarPerfil" class="modal-meta-body">
                 <div class="form-row-2">
                     <div>
-                        <label class="campo-label">Nombre completo</label>
-                        <input type="text" name="nombre" class="campo-input" value="<?php echo htmlspecialchars($nombre_usuario); ?>" required>
+                        <label class="campo-label" for="campo-nombre">Nombre completo</label>
+                        <input type="text" id="campo-nombre" name="nombre" class="campo-input" value="<?php echo htmlspecialchars($nombre_usuario); ?>" required>
                     </div>
                     <div>
-                        <label class="campo-label">Correo electrónico</label>
-                        <input type="email" name="email" class="campo-input" value="<?php echo htmlspecialchars($email_usuario); ?>" required>
+                        <label class="campo-label" for="campo-email">Correo electrónico</label>
+                        <input type="email" id="campo-email" name="email" class="campo-input" value="<?php echo htmlspecialchars($email_usuario); ?>" required>
                     </div>
                 </div>
 
@@ -220,19 +222,19 @@ try {
                                placeholder="3104567890" value="<?php echo htmlspecialchars($telefono_val); ?>">
                     </div>
                     <div>
-                        <label class="campo-label">Ciudad</label>
-                        <input type="text" name="ciudad" class="campo-input" placeholder="Bogotá, Colombia" value="<?php echo htmlspecialchars($ciudad_val); ?>">
+                        <label class="campo-label" for="campo-ciudad">Ciudad</label>
+                        <input type="text" id="campo-ciudad" name="ciudad" class="campo-input" placeholder="Bogotá, Colombia" value="<?php echo htmlspecialchars($ciudad_val); ?>">
                     </div>
                 </div>
 
                 <div class="form-row-2" style="margin-bottom: 18px;">
                     <div>
-                        <label class="campo-label">Fecha de nacimiento</label>
-                        <input type="date" name="fecha_nacimiento" class="campo-input" value="<?php echo ($fecha_nac_raw && $fecha_nac_raw !== '0000-00-00') ? htmlspecialchars($fecha_nac_raw) : ''; ?>">
+                        <label class="campo-label" for="campo-fecha_nacimiento">Fecha de nacimiento</label>
+                        <input type="date" id="campo-fecha_nacimiento" name="fecha_nacimiento" class="campo-input" value="<?php echo ($fecha_nac_raw && $fecha_nac_raw !== '0000-00-00') ? htmlspecialchars($fecha_nac_raw) : ''; ?>">
                     </div>
                     <div>
-                        <label class="campo-label">Moneda</label>
-                        <select name="moneda" class="campo-input">
+                        <label class="campo-label" for="campo-moneda">Moneda</label>
+                        <select id="campo-moneda" name="moneda" class="campo-input">
                             <option value="COP — Peso colombiano" <?php echo ($moneda_val === 'COP — Peso colombiano') ? 'selected' : ''; ?>>COP — Peso colombiano</option>
                             <option value="USD — Dólar estadounidense" <?php echo ($moneda_val === 'USD — Dólar estadounidense') ? 'selected' : ''; ?>>USD — Dólar estadounidense</option>
                             <option value="EUR — Euro" <?php echo ($moneda_val === 'EUR — Euro') ? 'selected' : ''; ?>>EUR — Euro</option>
@@ -251,7 +253,7 @@ try {
 
     <script src="js/avisos.js?v=1"></script>
     <script src="js/sesion.js?v=3"></script>
-    <script src="js/perfil.js?v=4"></script>
+    <script src="js/perfil.js?v=5"></script>
     <script src="js/responsive.js?v=2"></script>
     <script src="js/recarga-local.js?v=1"></script>
 </body>

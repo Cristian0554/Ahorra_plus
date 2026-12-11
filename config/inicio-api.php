@@ -1,23 +1,43 @@
 <?php
-// HU-01 a HU-06. Prepara las respuestas JSON y recupera el usuario de la sesión.
-// Configuración común de los endpoints JSON y lectura del usuario autenticado.
-function iniciarApi(bool $mostrarLineaError = false): int
+require_once __DIR__ . '/../backend/servicios/validacion.php';
+// Autenticación, validación y errores compartidos por los endpoints.
+function errorApi(int $codigo, string $mensaje): void
+{
+    http_response_code($codigo);
+    echo json_encode(['status' => 'error', 'mensaje' => $mensaje]);
+    exit;
+}
+
+function iniciarApi(): int
 {
     ini_set('display_errors', 0);
-    error_reporting(E_ALL);
-    header("Content-Type: application/json; charset=UTF-8");
+    header('Content-Type: application/json; charset=UTF-8');
     session_start();
+    return (int) ($_SESSION['usuario_id'] ?? 0);
+}
 
-    // Conserva el formato de error fatal que espera cada módulo.
-    register_shutdown_function(function () use ($mostrarLineaError) {
-        $error = error_get_last();
-        if ($error === null || !in_array($error['type'], array(E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR))) {
-            return;
-        }
+function iniciarApiEscritura(): int
+{
+    $id = iniciarApi();
+    if ($id <= 0) errorApi(401, 'Inicia sesión nuevamente.');
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        header('Allow: POST');
+        errorApi(405, 'Método no permitido.');
+    }
+    $token = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
+    if (!isset($_SESSION['csrf_escritura']) || !hash_equals($_SESSION['csrf_escritura'], $token)) {
+        errorApi(403, 'Recarga la página e intenta de nuevo.');
+    }
+    foreach ($_POST as $valor) {
+        if (!is_string($valor)) errorApi(422, 'Los datos enviados no son válidos.');
+    }
+    return $id;
+}
 
-        $prefijo = $mostrarLineaError ? "Error PHP en línea " . $error['line'] . ": " : "Error PHP: ";
-        echo json_encode(array("status" => "error", "mensaje" => $prefijo . $error['message']));
-    });
-
-    return isset($_SESSION['usuario_id']) ? (int)$_SESSION['usuario_id'] : 0;
+function responderFalloApi(Throwable $error): void
+{
+    if ($error instanceof DatosInvalidos) errorApi(422, $error->getMessage());
+    if ($error instanceof DomainException) errorApi(409, $error->getMessage());
+    error_log('AhorraPlus API: ' . $error->getMessage());
+    errorApi(500, 'No se pudo completar la operación. Intenta nuevamente.');
 }

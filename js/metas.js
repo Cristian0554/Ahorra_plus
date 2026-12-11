@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", function () {
     async function enviarAccionMeta(formData) {
         const res = await fetch('api/metas.php', {
             method: 'POST',
+                    headers: { 'X-CSRF-Token': document.querySelector('meta[name="csrf-escritura"]').content },
             credentials: 'same-origin',
             body: formData
         });
