@@ -154,7 +154,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <!-- Términos y Condiciones -->
                     <div class="opcion-checkbox">
                         <input type="checkbox" id="terminos" name="terminos">
-                        <label for="terminos">Acepto los <a href="#">Términos y Condiciones</a> y la <a href="#">Política de Privacidad</a></label>
+                        <label for="terminos">Acepto los <a href="terminos.html" target="_blank" rel="noopener">Términos y Condiciones</a> y la <a href="privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a></label>
                     </div>
                     <span class="error-campo" id="error-terminos"></span>
 

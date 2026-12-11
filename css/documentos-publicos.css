@@ -1,0 +1,35 @@
+/* Presentación compartida por los documentos públicos de AhorraPlus. */
+.documento-publico { min-height: 100vh; }
+.documento-cabecera {
+    background: var(--color-fondo-oscuro);
+    color: var(--color-blanco);
+    padding: 2rem 1.25rem 4rem;
+}
+.documento-ancho { width: min(100%, 47rem); margin-inline: auto; }
+.documento-marca {
+    color: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    font-size: 1.2rem;
+    font-weight: 750;
+}
+.documento-marca img { width: 2.75rem; height: 2.75rem; object-fit: contain; }
+.documento-cabecera h1 { margin-top: 1.5rem; font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.08; }
+.documento-cabecera p { margin-top: 1rem; max-width: 61ch; color: #d3e9dc; line-height: 1.65; }
+.documento-contenido {
+    width: min(calc(100% - 2rem), 47rem);
+    margin: -2rem auto 2rem;
+    padding: clamp(1.25rem, 5vw, 2.75rem);
+    border: 1px solid #dce8e0;
+    border-top: .25rem solid var(--color-verde-primario);
+    border-radius: 1rem;
+    background: var(--color-blanco);
+    box-shadow: 0 12px 34px rgb(10 46 31 / 8%);
+}
+.documento-contenido section + section { border-top: 1px solid #dce8e0; margin-top: 1.45rem; padding-top: 1.45rem; }
+.documento-contenido h2 { color: var(--color-fondo-oscuro); font-size: 1.2rem; }
+.documento-contenido p { margin-top: .55rem; line-height: 1.7; }
+.documento-enlaces { display: flex; flex-wrap: wrap; gap: .8rem 1.45rem; margin-top: 1.8rem; }
+.documento-enlaces a { color: #20663e; font-weight: 650; text-decoration: underline; text-underline-offset: .25em; }
+.documento-publico a:focus-visible { outline: 2px solid currentColor; outline-offset: .25rem; }
